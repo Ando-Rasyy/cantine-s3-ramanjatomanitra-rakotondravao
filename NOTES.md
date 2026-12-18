@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | RAMANJATOMANITRA Ando Heritiana | ETU4807 | à compléter |
-| Étudiant B | RAKOTONDRAVAO Sitraka Adriano | ETU4673 | à compléter |
+| Étudiant A | RAMANJATOMANITRA Ando Heritiana | ETU4807 | Ando-Rasyy|
+| Étudiant B | RAKOTONDRAVAO Sitraka Adriano | ETU4673 |sitrakaAdriano|
 
-Adresse du dépôt public : à compléter
+Adresse du dépôt public :(https://github.com/Ando-Rasyy/cantine-s3-ramanjatomanitra-rakotondravao.git)
 
 ---
 
@@ -80,11 +80,13 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-Pour T1, la route `POST /reserver` est ajoutée dans `public/index.php`. Elle lit les champs du formulaire, fait un `INSERT` préparé dans `reservations`, enregistre le montant à `0` et le statut `confirmee`, puis réaffiche la page avec un message de succès. La date de réservation vient du champ `date_jour` ; l'horloge du serveur n'est pas utilisée.
 
-Pour T2, `src/Validation.php` contrôle R1 (nom, couverts et menu) puis R2 (dates valides, ordre et durée maximale de cinq jours). `src/Dates.php` vérifie les dates réelles au format `AAAA-MM-JJ` et calcule l'écart entre deux dates. La route appelle les contrôles dans cet ordre et n'insère rien en cas de refus ; les valeurs saisies sont conservées dans le formulaire.
-
-R3 et R4 ne sont pas encore implémentées à cette étape. Le nom de compte Git et le hash du commit restent à renseigner après la création du commit par l'étudiant.
+- Chaque groupe de règles a son propre fichier dans `src/` pour éviter les conflits Git :
+  - `src/Dates.php` : vérifier qu'une date existe, calculer l'écart en jours ;
+  - `src/Validation.php` : R1 et R2 ;
+  - `src/Disponibilite.php` : R3 et R4 ;
+  - `public/index.php` : les routes `POST /reserver` et `POST /annuler/@id` seulement lisent le formulaire, appellent les règles et affichent le message.
+- Chaque règle renvoie un message d'erreur qui commence par son numéro, ou `null` si tout va bien. Les règles sont appelées dans l'ordre R1, R2, R3, R4 et on s'arrête au premier refus.
 
 ---
 
@@ -92,9 +94,10 @@ R3 et R4 ne sont pas encore implémentées à cette étape. Le nom de compte Git
 
 ### Niveau 1
 
-1. Les contrôles du navigateur peuvent être contournés ou ne pas être appliqués par un client qui envoie directement une requête. Le serveur doit donc vérifier lui-même toutes les valeurs reçues. T2 applique R1 et R2 en PHP ; R3 et R4 restent à faire.
-2. R4 n'est pas encore implémentée à T2. Elle devra compter uniquement les réservations confirmées ; sinon les réservations annulées bloqueraient à tort des places déjà libérées.
-3. Un ordre fixe rend les refus prévisibles et permet de n'afficher que la première erreur. Par exemple, si le nom est vide et la période dépasse cinq jours, R1 s'affiche avant R2, car la route appelle les validations dans cet ordre.
+1. Les contrôles du navigateur se contournent facilement : on peut modifier la page, envoyer une requête sans passer par le formulaire, ou un vieux navigateur peut ne pas les appliquer. Le serveur ne doit jamais faire confiance à ce qu'il reçoit. Ici, de toute façon, les champs sont en texte libre, donc c'est notre code PHP qui doit tout vérifier.
+2. Elle est appliquée dans la requête de `Disponibilite::dejaReserves()` (fichier `src/Disponibilite.php`), avec `statut = 'confirmee'`. Si on l'oubliait, Mme Hanta verrait des demandes refusées à tort parce que des places déjà libérées compteraient encore (par exemple le cas N1-22 : 80 + 40 = 120 serait refusé).
+3. Avec un ordre fixe, le résultat est toujours le même et prévisible : le client corrige une erreur à la fois, et on peut tester chaque règle. Exemple : nom vide **et** date de fin avant le début. Les deux règles R1 et R2 sont violées, mais seul « R1 : ... » s'affiche, car R1 est vérifiée en premier.
+
 
 ### Niveau 2
 

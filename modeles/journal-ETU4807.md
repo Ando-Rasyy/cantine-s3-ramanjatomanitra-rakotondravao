@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 2026-12-18 14:00 | Dépôt public créé, premier commit « Projet de départ » (fichiers du kit sans changement) | 0c899c4 | Page d'accueil affichée | Sitraka a cloné le dépôt et a la même page avec les 10 réservations |
 | 2026-12-18 14:30 | T1 : route `POST /reserver`, on lit le formulaire, on enregistre avec montant 0, message de résultat | fae30b9 | Un essai à la main (Rakoto, 20 couverts, 2026-04-10) : la réservation n° 11 apparaît dans la liste |  |
-| 2026-12-18 14:50 | T2 : validations R1 et R2 dans `src/Validation.php`, contrôle des dates dans `src/Dates.php` et branchement dans `public/index.php` | À renseigner après le commit Git de l'étudiant | N1-01 à N1-14 vérifiés par un test ciblé ; essais HTTP : priorité à R1 si R1 et R2 échouent, refus R2 pour dates inversées ; aucune insertion dans les deux cas |  |
+| 2026-12-18 14:50 | T2 : validations R1 et R2 dans `src/Validation.php`, contrôle des dates dans `src/Dates.php` et branchement dans `public/index.php` | fec1cb5 | N1-01 à N1-14 vérifiés par un test ciblé ; essais HTTP : priorité à R1 si R1 et R2 échouent, refus R2 pour dates inversées ; aucune insertion dans les deux cas |  RAKOTONDRAVAO  Sitraka Adriano(ETU4673) : code relu ; R1 est appliqué avant R2, les textes numériques sont vérifiés avant conversion, et les dates sont contrôlées au format/existence puis dans l'ordre ; aucune réservation n'est insérée en cas d'erreur |
 
 
 ## Difficultés rencontrées
