@@ -18,6 +18,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 15:40 | T4 : jeux d'essai croisés du niveau 1 | 64aa750 | J'ai testé les tâches T1/T2 de RAMANJATOMANITRA Ando (N1-01 à N1-14) avec le script `tests/jeux-essai.php` ; Les trois questions de réflexion du niveau 1 sont répondues dans `NOTES.md` | RAMANJATOMANITRA Ando Heritiana (ETU4807) : tâche relue ; les essais N1-01 à N1-14 sont bien rapportés et les trois réponses du niveau 1 sont présentes dans `NOTES.md` |
 | 2026-12-18 16:10 | T5 : calcul du montant R5, R6, R7 dans une fonction à part (`src/Tarif.php`), enregistrement et message avec le montant | fe43ae3 | N2-01 à N2-09 : tous OK | |
 | 2026-12-18 17:00 | T7 : jeux d'essai croisés du niveau 2, corrections R5-R7 et réponses aux questions | 0cb4462 | N2-01 à N2-19 : tous OK ; contrôle supplémentaire `0.1 + 0.2 == 0.3` = `false` | Test croisé avec RAMANJATOMANITRA Ando Heritiana (ETU4807) : code et résultats niveau 2 vérifiés |
+| 2026-12-18 17:10 | T8 : mise à jour des journaux, création locale des étiquettes `niveau-1` et `niveau-2`, vérification du dépôt en ligne | Non commité (à la demande) | N2-01 à N2-19 : résultats consignés en T7 ; dépôt public accessible ; tags à pousser par l'étudiant | Relecture croisée des journaux à confirmer par le binôme |
 
 
 ## Difficultés rencontrées

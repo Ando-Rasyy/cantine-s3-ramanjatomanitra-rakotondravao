@@ -9,6 +9,7 @@
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | Claude | Aide pour écrire la route `POST /reserver` avec Flight : lire le formulaire et réafficher la page avec un message | **Gardée.** C'est la méthode de l'aide-mémoire (`Flight::request()->data->getData()`). J'ai gardé `date_jour` du formulaire, pas de `date()`. | Essai à la main dans le navigateur : la réservation apparaît dans la liste | fae30b9 |
 | 2 | 2026-12-18 | Claude | Écrire la validation de R1 et R2 (nom, couverts, menu, dates, 5 jours au plus) | **Modifiée.** J'ai mis les messages avec le numéro de règle, et vérifié que les couverts ne contiennent que des chiffres avant de les convertir (sinon « 12,5 » devenait 12). | Cas N1-01 à N1-14 avec le script de test, tous OK | fae30b9 |
+| 3 | 2026-12-18 | GitHub Copilot | Préparer T8 : vérifier les journaux, les tags et l'état du dépôt en ligne | **Modifiée.** Les journaux consignent que T8 n'est pas commité, conformément à la demande ; aucune relecture personnelle n'est inventée | Vérification du dépôt en ligne et des tags `niveau-1` et `niveau-2` ; hashes de T7 recoupés avec l'historique | Non commité (à la demande) |
 
 
 
