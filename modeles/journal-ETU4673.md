@@ -14,7 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 15:20| T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 2232227 | N1-15 à N1-24 testés après le push de Ando (route et R1/R2 déjà là) | À relire par Ando |
+| 2026-12-18 15:20| T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 64aa750 | N1-15 à N1-24 testés après le push de Ando (route et R1/R2 déjà là) |  |
+| 2026-12-18 16:00 | T4 : jeux d'essai croisés du niveau 1 | 64aa750 | J'ai testé les tâches T1/T2 de RAMANJATOMANITRA Ando (N1-01 à N1-14) avec le script `tests/jeux-essai.php` ; Les trois questions de réflexion du niveau 1 sont répondues dans `NOTES.md` | |
 
 ## Difficultés rencontrées
 
