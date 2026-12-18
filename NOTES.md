@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RAMANJATOMANITRA Ando Heritiana | ETU4807 | Ando-Rasyy |
+| Étudiant B | RAKOTONDRAVAO Sitraka Adriano | ETU4673 | sitrakaAdriano |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Ando-Rasyy/cantine-s3-ramanjatomanitra-rakotondravao.git
 
 ---
 
@@ -80,7 +80,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+Pour T1, la route `POST /reserver` est ajoutée dans `public/index.php`. Elle lit les champs du formulaire, fait un `INSERT` préparé dans `reservations`, enregistre le montant à `0` et le statut `confirmee`, puis réaffiche la page avec un message de succès. La date de réservation vient du champ `date_jour` ; l'horloge du serveur n'est pas utilisée.
+
+Cette première tâche ne met pas encore en œuvre les validations R1 à R4 : elles seront ajoutées dans les tâches suivantes. Le nom de compte Git et le hash du commit restent à renseigner après la création du commit par l'étudiant.
 
 ---
 
@@ -88,12 +90,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être contournés ou ne pas être appliqués par un client qui envoie directement une requête. Le serveur doit donc vérifier lui-même toutes les valeurs reçues. Les contrôles R1 à R4 ne sont pas encore présents dans T1.
+2. Dans T1, cette règle n'est pas encore appliquée : la disponibilité R4 reste à implémenter. Lorsqu'elle sera ajoutée, la requête devra compter uniquement les réservations confirmées ; sinon les réservations annulées bloqueraient à tort des places déjà libérées.
+3. Un ordre fixe rend les refus prévisibles et permet de n'afficher que la première erreur. Par exemple, si le nom est vide et la période dépasse cinq jours, R1 doit être signalée avant R2. L'ordre sera appliqué avec les validations R1 à R4 dans les tâches suivantes.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+À compléter après les tâches T5 à T7, qui ajoutent le calcul du prix et les annulations.
