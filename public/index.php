@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -22,26 +23,50 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Enregistre une réservation. Les règles de validation seront ajoutées ensuite.
+// Enregistre une réservation après les contrôles R1 et R2.
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
 
-    $client = (string) ($donnees['client'] ?? '');
-    $menu = (string) ($donnees['menu'] ?? '');
-    $couverts = (int) ($donnees['couverts'] ?? 0);
-    $dateDebut = (string) ($donnees['date_debut'] ?? '');
-    $dateFin = (string) ($donnees['date_fin'] ?? '');
-    $dateJour = (string) ($donnees['date_jour'] ?? '');
+    $texte = static fn ($valeur): string => is_scalar($valeur) ? (string) $valeur : '';
+    $client = $texte($donnees['client'] ?? '');
+    $menu = $texte($donnees['menu'] ?? '');
+    $couverts = $texte($donnees['couverts'] ?? '');
+    $dateDebut = $texte($donnees['date_debut'] ?? '');
+    $dateFin = $texte($donnees['date_fin'] ?? '');
+    $dateJour = $texte($donnees['date_jour'] ?? '');
+    $saisie = [
+        'client' => $client,
+        'menu' => $menu,
+        'couverts' => $couverts,
+        'date_debut' => $dateDebut,
+        'date_fin' => $dateFin,
+    ];
+
+    $erreur = Validation::r1($pdo, $client, $couverts, $menu);
+    if ($erreur === null) {
+        $erreur = Validation::r2($dateDebut, $dateFin);
+    }
+    if ($erreur !== null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $saisie,
+            'dateJour' => $dateJour,
+        ]);
+        return;
+    }
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
          VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
     );
     $stmt->execute([
-        ':client' => $client,
+        ':client' => trim($client),
         ':menu' => $menu,
-        ':couverts' => $couverts,
+        ':couverts' => (int) $couverts,
         ':date_debut' => $dateDebut,
         ':date_fin' => $dateFin,
         ':statut' => 'confirmee',
