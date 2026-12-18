@@ -14,7 +14,7 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18| Claude | Écrire R3 (délai de 2 jours) et R4 (couverts déjà réservés jour par jour, max 120) | **Gardée.** La requête utilise `SUM`, `COALESCE` et `statut = 'confirmee'`, avec une requête préparée. La boucle va jour par jour. | N1-15 à N1-24 : tous OK, surtout N1-22 (annulée non comptée) et N1-21 (un seul jour dépassé) | 2232227 |
-| 2 | | | | | | |
+| 2 | 2026-12-18 | GitHub Copilot | Corriger l'intégration R5-R7, préparer puis effectuer les jeux d'essai croisés N2-01 à N2-19 et compléter les réponses niveau 2 | **Gardée avec vérification.** Le montant est maintenant calculé et enregistré dans `public/index.php` ; les 19 essais ont été rejoués avec succès | N2-01 à N2-19 tous OK ; syntaxe PHP vérifiée ; `0.1 + 0.2 == 0.3` vaut `false` | À renseigner après le commit T7 |
 
 ## Bilan personnel
 

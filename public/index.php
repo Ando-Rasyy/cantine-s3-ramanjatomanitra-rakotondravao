@@ -71,9 +71,16 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $stmtMenu = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $stmtMenu->execute([':code' => $menu]);
+    $prixCouvert = (int) $stmtMenu->fetchColumn();
+    $jours = Dates::ecart($dateDebut, $dateFin) + 1;
+    $ecart = Dates::ecart($dateJour, $dateDebut);
+    $montant = Tarif::calculer($prixCouvert, (int) $couverts, $jours, $ecart);
+
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
     );
     $stmt->execute([
         ':client' => trim($client),
@@ -81,6 +88,7 @@ Flight::route('POST /reserver', function () {
         ':couverts' => (int) $couverts,
         ':date_debut' => $dateDebut,
         ':date_fin' => $dateFin,
+        ':montant' => $montant,
         ':statut' => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
@@ -88,7 +96,8 @@ Flight::route('POST /reserver', function () {
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation enregistrée (n° ' . $pdo->lastInsertId() . ').',
+        'message' => 'Réservation enregistrée (n° ' . $pdo->lastInsertId() . ') — montant ' .
+            number_format($montant, 0, '', ' ') . ' Ar.',
         'type' => 'succes',
         'saisie' => [],
         'dateJour' => $dateJour,

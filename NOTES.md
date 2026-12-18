@@ -101,4 +101,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-À compléter après les tâches T5 à T7, qui ajoutent le calcul du prix et les annulations.
+1. On garde l'argent en entiers en Ariary pour éviter les erreurs d'arrondi des nombres à virgule. Dans PHP, `0.1 + 0.2 == 0.3` vaut `false` : les flottants représentent les décimales avec une approximation, alors que les calculs des montants doivent être exacts. Les entiers permettent aussi des divisions exactes et des arrondis contrôlés.
+2. Marquer une réservation « annulée » conserve son historique au lieu de supprimer la ligne. On perdrait notamment son montant d'origine, sa date de début et de fin, son client/menu/couverts, ainsi que la date d'annulation et le remboursement.
+3. Passer la date du jour en paramètre rend les tests déterministes : on peut rejouer exactement les limites 7, 6, 3, 2 jours et le jour commencé, sans dépendre de la date réelle du serveur. Cela permet aussi de tester plusieurs dates à volonté sur la même base.
