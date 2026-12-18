@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 2026-12-18 15:20| T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 64aa750 | N1-15 à N1-24 testés après le push de Ando (route et R1/R2 déjà là) | RAMANJATOMANITRA Ando Heritiana (ETU4807) : code relu ; R3 (délai de deux jours) et R4 (vérification jour par jour) sont conformes |
 | 2026-12-18 16:00 | T4 : jeux d'essai croisés du niveau 1 | 64aa750 | J'ai testé les tâches T1/T2 de RAMANJATOMANITRA Ando (N1-01 à N1-14) avec le script `tests/jeux-essai.php` ; Les trois questions de réflexion du niveau 1 sont répondues dans `NOTES.md` | RAMANJATOMANITRA Ando Heritiana (ETU4807) : tâche relue ; les essais N1-01 à N1-14 sont bien rapportés et les trois réponses du niveau 1 sont présentes dans `NOTES.md` |
-| 2026-12-18 16:10 | T5 : calcul du montant R5, R6, R7 dans une fonction à part (`src/Tarif.php`), enregistrement et message avec le montant |  | N2-01 à N2-09 : tous OK ||
+| 2026-12-18 16:10 | T5 : calcul du montant R5, R6, R7 dans une fonction à part (`src/Tarif.php`), enregistrement et message avec le montant | fe43ae3 | N2-01 à N2-09 : tous OK | |
 
 
 ## Difficultés rencontrées
