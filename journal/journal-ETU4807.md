@@ -16,6 +16,8 @@
 | 2026-12-18 15:50 | T4 : script de test `tests/jeux-essai.php` et réponses du niveau 1 dans `NOTES.md`. J'ai testé le code de Sitraka (R3 et R4) | 1a64b43 | N1-15 à N1-24 : tous OK. Aussi N1-01 à N1-14 : les 24 cas du niveau 1 sont OK | Étiquette `niveau-1` posée sur ce commit |
 | 2026-12-18 16:35 | T6 : route `POST /annuler/@id` et règle R8 (3 paliers, statut `annulee`, 3 cas de refus), fichier `src/Annulation.php` | bbde4c4
  | N2-10 à N2-19 (OK pour les montants ; le script de test attendait un mauvais texte, corrigé dans T7) ||
+| 2026-12-18 16:55 | T7 : jeux d'essai du niveau 2, j'ai testé le code de Sitraka (R5, R6, R7) | 8d6e82a | N2-01 à N2-09 : tous OK | Le script teste le code de Sitraka |
+
 
 
 
