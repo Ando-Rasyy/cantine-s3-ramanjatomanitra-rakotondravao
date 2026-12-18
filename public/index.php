@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Validation;
 use App\Disponibilite;
+use App\Dates;
+use App\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -47,6 +49,15 @@ Flight::route('POST /reserver', function () {
     $erreur = Validation::r1($pdo, $client, $couverts, $menu);
     if ($erreur === null) {
         $erreur = Validation::r2($dateDebut, $dateFin);
+    }
+     if ($erreur === null && Dates::lire($dateJour) === null) {
+        $erreur = 'R2 : la date du jour doit être au format AAAA-MM-JJ et exister vraiment.';
+    }
+    if ($erreur === null) {
+        $erreur = Disponibilite::r3($dateJour, $dateDebut);
+    }
+    if ($erreur === null) {
+        $erreur = Disponibilite::r4($pdo, (int) $couverts, $dateDebut, $dateFin);
     }
     if ($erreur !== null) {
         Flight::render('accueil', [
